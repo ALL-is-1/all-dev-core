@@ -1,0 +1,47 @@
+app_name: all-dev-core
+app_version: "2026.6.0.dev0"
+description: "Home Assistant is an open-source home automation platform that puts local control and privacy first. It integrates with a wide range of IoT devices, supports automation scripts, and provides a web UI for monitoring and control."
+
+# CT Engine settings
+run_command: "hass --config $SNAP_DATA/homeassistant"
+
+# Callbacks
+periodic_event: "message"
+initial_event: "message_initial"
+interval: 60
+
+# Configuration Schema
+config:
+  example-param:
+    visibility: user
+    required: true
+    type: string
+    default: "default-value"
+    description: "An example parameter"
+  port:
+    visibility: user
+    required: true
+    type: number
+    default: 8123
+    description: "The port the application listens on."
+  ct-callback-url:
+    visibility: ct
+    required: false
+    type: string
+    description: "CT engine callback URL"
+  ct-snap-name:
+    visibility: ct
+    required: false
+    type: string
+    description: "CT engine snap identifier"
+  ct-node-id:
+    visibility: ct
+    required: false
+    type: string
+    description: "CT engine node identifier"
+  ct-deployment-id:
+    visibility: ct
+    required: false
+    type: string
+    description: "CT engine deployment identifier"
+
