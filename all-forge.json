@@ -1,0 +1,87 @@
+{
+    "daemon_name": "daemon",
+    "interval": 60,
+    "ct_engine_source": "https://github.com/Half-Silver/all_snap_plugin.git",
+    "ct_engine_source_type": "git",
+    "source_type": "git",
+    "builder": {
+        "host": "",
+        "remote_dir": "/tmp/all-forge-jobs",
+        "destructive_mode": true
+    },
+    "override_build": [
+        "git clone $ALL_FORGE_SOURCE_URL src",
+        "cd src",
+        "pip install --prefix=$SNAPCRAFT_PART_INSTALL .",
+        "cp -r * $SNAPCRAFT_PART_INSTALL/"
+    ],
+    "organize": {},
+    "setup_commands": [],
+    "app_name": "all-dev-core",
+    "source_url": "https://github.com/home-assistant/core.git",
+    "summary": "Open-source home automation platform running on Python 3.",
+    "description": "Home Assistant is an open-source home automation platform that puts local control and privacy first. It integrates with a wide range of IoT devices, supports automation scripts, and provides a web UI for monitoring and control.",
+    "app_version": "2026.6.0.dev0",
+    "build_plugin": "nil",
+    "build_packages": [
+        "build-essential",
+        "libffi-dev",
+        "libssl-dev",
+        "pkg-config",
+        "python3-dev"
+    ],
+    "stage_packages": [
+        "ca-certificates",
+        "libffi7",
+        "libssl3",
+        "python3"
+    ],
+    "run_command": "hass --config $SNAP_DATA/homeassistant",
+    "plugs": [
+        {
+            "name": "network"
+        },
+        {
+            "name": "network-bind"
+        },
+        {
+            "name": "home"
+        },
+        {
+            "name": "bluetooth"
+        }
+    ],
+    "config_schema": {
+        "port": {
+            "visibility": "user",
+            "required": true,
+            "type": "number",
+            "default": 8123,
+            "description": "The port the application listens on."
+        },
+        "ct-callback-url": {
+            "visibility": "ct",
+            "type": "string",
+            "required": false,
+            "description": "CT engine callback URL"
+        },
+        "ct-snap-name": {
+            "visibility": "ct",
+            "type": "string",
+            "required": false,
+            "description": "CT engine snap identifier"
+        },
+        "ct-node-id": {
+            "visibility": "ct",
+            "type": "string",
+            "required": false,
+            "description": "CT engine node identifier"
+        },
+        "ct-deployment-id": {
+            "visibility": "ct",
+            "type": "string",
+            "required": false,
+            "description": "CT engine deployment identifier"
+        }
+    }
+}
