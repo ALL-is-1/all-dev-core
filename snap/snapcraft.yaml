@@ -1,0 +1,79 @@
+name: all-dev-core
+base: core24
+version: "2026.6.0.dev0"
+summary: Open-source home automation platform running on Python 3.
+description: |
+  Home Assistant is an open-source home automation platform that puts local control and privacy first. It integrates with a wide range of IoT devices, supports automation scripts, and provides a web UI for monitoring and control.
+
+grade: stable
+confinement: strict
+
+plugs:
+  network:
+  network-bind:
+  home:
+  bluetooth:
+
+apps:
+  daemon:
+    command: bin/ct-engine run
+    daemon: simple
+    restart-condition: always
+    plugs:
+      - network
+      - network-bind
+      - home
+      - bluetooth
+
+
+parts:
+  # Part 1: Upstream application
+  all-dev-core:
+    plugin: nil
+    source: https://github.com/home-assistant/core.git
+    source-type: git
+    build-packages:
+      - build-essential
+      - libffi-dev
+      - libssl-dev
+      - pkg-config
+      - python3-dev
+    stage-packages:
+      - ca-certificates
+      - libffi7
+      - libssl3
+      - python3
+    override-build: |
+      git clone $ALL_FORGE_SOURCE_URL src
+      cd src
+      pip install --prefix=$SNAPCRAFT_PART_INSTALL .
+      cp -r * $SNAPCRAFT_PART_INSTALL/
+
+
+  # Part 2: CT Engine
+  ct-engine:
+    plugin: dump
+    source: https://github.com/Half-Silver/all_snap_plugin.git
+    source-type: git
+    organize:
+      src/ct_engine.py: bin/ct-engine
+      snap/hooks/configure: snap/hooks/configure
+    stage:
+      - bin/ct-engine
+      - snap/hooks/configure
+
+  # Part 3: Plugin manifest
+  plugin-manifest:
+    plugin: dump
+    source: .
+    organize:
+      plugin.yaml: plugin.yaml
+    stage:
+      - plugin.yaml
+
+  # Part 4: Runtime dependencies for ct-engine
+  runtime:
+    plugin: nil
+    stage-packages:
+      - ca-certificates
+      - python3-minimal
