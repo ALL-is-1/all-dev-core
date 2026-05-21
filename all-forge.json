@@ -10,8 +10,6 @@
         "destructive_mode": true
     },
     "override_build": [
-        "git clone $ALL_FORGE_SOURCE_URL src",
-        "cd src",
         "pip install --prefix=$SNAPCRAFT_PART_INSTALL .",
         "cp -r * $SNAPCRAFT_PART_INSTALL/"
     ],
